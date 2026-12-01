@@ -1,0 +1,41 @@
+[project]
+name = "fintech-ai-native-de-platform"
+version = "0.1.0"
+description = "Starter template for AI-Native Data Engineering Foundation Track."
+requires-python = ">=3.11"
+dependencies = [
+    "boto3>=1.35.0",
+    "click>=8.1.7",
+    "httpx>=0.27.0",
+    "loguru>=0.7.2",
+    "psycopg[binary]>=3.2.0",
+    "pyarrow>=18.0.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "tenacity>=9.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pyrefly>=0.14.0",
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["ingestion/tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pyrefly]
+project-includes = ["ingestion", "scripts"]
+# Re-enable test_buoi2.py after completing Settings fields in Session 2
+project-excludes = ["ingestion/tests/test_buoi2.py"]
+search-path = ["."]
+python-version = "3.11"

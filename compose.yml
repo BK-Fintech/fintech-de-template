@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: ghcr.io/bk-fintech/mock-fintech-order-db:v1.0
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-admin123}
+      POSTGRES_DB: ${POSTGRES_DB:-ecommerce}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-admin} -d ${POSTGRES_DB:-ecommerce}"]
+      interval: 5s
+      retries: 5
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-rustfsadmin}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-rustfsadmin}
+    ports:
+      - "9000:9000" # S3 API endpoint
+      - "9001:9001" # Web Console
+    volumes:
+      - rustfs_data:/data
+
+  mock-payment-api:
+    image: ghcr.io/bk-fintech/mock-payment-api:v1.0
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      retries: 5
+
+  ingestion:
+    build:
+      context: .
+      dockerfile: ingestion/Dockerfile
+    profiles: ["batch"]
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      S3_ENDPOINT_URL: http://rustfs:9000
+      PAYMENT_API_URL: http://mock-payment-api:8000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mock-payment-api:
+        condition: service_healthy
+      rustfs:
+        condition: service_started
+
+volumes:
+  pg_data:
+  rustfs_data:
