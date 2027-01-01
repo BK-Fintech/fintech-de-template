@@ -1,4 +1,4 @@
-"""Environment verification script for Session 1.
+"""Environment verification script.
 
 Checks connectivity to PostgreSQL, RustFS (S3 API), and Mock Payment Gateway API.
 """

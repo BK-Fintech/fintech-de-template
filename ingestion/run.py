@@ -1,6 +1,6 @@
 """CLI entrypoint for the batch ingestion pipeline.
 
-TODO (Buổi 7): Hoàn thiện CLI:
+TODO: Hoàn thiện CLI:
   python -m ingestion.run --source {orders|payments|all} --date YYYY-MM-DD
 """
 
@@ -24,7 +24,7 @@ import click
 )
 def main(source: str, run_date: str) -> None:
     """Run batch ingestion for the specified source and date."""
-    raise NotImplementedError(f"TODO (Buổi 7): Implement CLI run for {source} on {run_date}")
+    raise NotImplementedError(f"TODO: Implement CLI run for {source} on {run_date}")
 
 
 if __name__ == "__main__":

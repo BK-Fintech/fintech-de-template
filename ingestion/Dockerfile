@@ -1,4 +1,4 @@
-# TODO (Buổi 8): Hoàn thiện Dockerfile sử dụng uv / python:3.11-slim, non-root user và layer caching.
+# TODO: Hoàn thiện Dockerfile sử dụng uv / python:3.11-slim, non-root user và layer caching.
 FROM python:3.11-slim
 
 WORKDIR /app

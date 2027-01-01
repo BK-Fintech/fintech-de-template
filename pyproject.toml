@@ -35,7 +35,5 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.pyrefly]
 project-includes = ["ingestion", "scripts"]
-# Re-enable test_buoi2.py after completing Settings fields in Session 2
-project-excludes = ["ingestion/tests/test_buoi2.py"]
 search-path = ["."]
 python-version = "3.11"

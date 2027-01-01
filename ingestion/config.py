@@ -1,6 +1,6 @@
 """Application settings loaded from environment variables (.env).
 
-TODO (Buổi 2): Hoàn thiện các field cấu hình bằng pydantic-settings.
+TODO: Hoàn thiện các field cấu hình bằng pydantic-settings.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    # TODO (Buổi 2): Khai báo các thuộc tính:
+    # TODO: Khai báo các thuộc tính:
     # postgres_host: str
     # postgres_port: int
     # postgres_user: str

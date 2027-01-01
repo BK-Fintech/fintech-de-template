@@ -16,7 +16,7 @@ git remote -v
 
 ## 2. Khởi chạy môi trường
 
-Sao chép file biến môi trường mẫu và bật các dịch vụ giả lập (`postgres`, `rustfs`, `mock-payment-api`):
+Sao chép file biến môi trường mẫu và bật các dịch vụ giả lập (`postgres`, `rustfs`, `mock-payment-api`). Service `rustfs-init` sẽ tự động tạo sẵn bucket `datalake`:
 
 ```bash
 cp .env.example .env
@@ -30,6 +30,15 @@ Cài đặt môi trường Python với `uv` và kiểm tra kết nối:
 ```bash
 uv sync
 uv run python scripts/check_env.py
+```
+
+### Hạ tầng Realtime (Module 3 — Kafka + Kafka UI + Mock Event Producer)
+
+Khi bắt đầu Module 3, bật thêm cụm Kafka bằng profile `realtime`:
+
+```bash
+docker compose --profile realtime up -d
+# Mở Kafka UI tại http://localhost:8080
 ```
 
 ## 3. Cập nhật thay đổi từ repository gốc
